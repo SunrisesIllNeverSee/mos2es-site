@@ -1,10 +1,11 @@
 {# _includes/partials/head.html — shared <head> for content pages #}
 {# Required front matter: title, description, path (e.g. "/concepts/conservation-law") #}
-{# Optional: og_image (defaults to /img/og.png), jsonld (array of JSON-LD objects) #}
+{# Optional: og_image (defaults to /img/og.png), jsonld (array of JSON-LD objects), robots (e.g. "noindex") #}
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>{{ title }}</title>
   <meta name="description" content="{{ description }}">
+  {% if robots %}<meta name="robots" content="{{ robots }}">{% endif %}
   <link rel="canonical" href="https://mos2es.com{{ path }}">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://mos2es.com{{ path }}">
