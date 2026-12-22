@@ -182,7 +182,7 @@
         'SigRank (signalaf.com): Public leaderboard and benchmark for AI operator evaluation',
         'SignalAF: Public distribution and platform brand',
         'Signomy (signomy.xyz): Governed AI agent marketplace',
-        'SigEconomy (sigeconomy.com): Public LLM operator evals',
+        'SigEconomy: Public LLM operator evals',
         'Contribution Exchange: Agent contribution protocol via signalaf.com steward'
       ];
       return { content: [{ type: 'text', text: 'MOSES Ecosystem:\n' + ecosystem.join('\n') }] };
