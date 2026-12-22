@@ -37,6 +37,7 @@ test("every mos2es.com path in webmcp.js is a live page, not a redirect", async 
   ]);
   assert.ok(paths.size >= 10, `expected the page lists to be found, got ${paths.size}`);
   assert.ok(!js.includes("mos2es.org"), "mos2es.org expired");
+  assert.ok(!js.includes("sigeconomy.com"), "sigeconomy.com is retired and now belongs to someone else");
   for (const p of paths) {
     assert.ok(!redirected.has(p) && !redirected.has(p.replace(/\/$/, "")), `${p} is a retired (redirected) path`);
     const base = p === "/" ? "index" : p.replace(/^\//, "").replace(/\/$/, "/index");
