@@ -3,7 +3,9 @@
 // path and query. Cloudflare Pages _redirects cannot match on host, so this
 // runs in functions/_middleware.js, ahead of every route.
 export const CANONICAL_HOST = "mos2es.com";
-const ALIAS_HOSTS = new Set(["www.mos2es.com"]);
+// Exact hosts only: preview and archive deployments (<hash>.mos2es.pages.dev)
+// stay reachable.
+const ALIAS_HOSTS = new Set(["www.mos2es.com", "mos2es.pages.dev"]);
 
 // Returns the apex URL to redirect to, or null when the host is already canonical.
 export function canonicalRedirect(requestUrl) {
