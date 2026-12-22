@@ -117,19 +117,12 @@ export async function onRequest(context) {
   }
 
   // Markdown negotiation: get the HTML response, convert to markdown.
-  // For pretty URLs (e.g. /architecture), next() may return a 308 redirect
-  // to /architecture/ or a 404. We need to handle both cases.
   let origin = await next();
 
-  // If we got a redirect, follow it to get the actual HTML
+  // Redirects are the same for every representation: following them here would
+  // answer 200 at a retired URL. The client re-requests the target itself.
   if (origin.status >= 300 && origin.status < 400) {
-    const location = origin.headers.get("location");
-    if (location) {
-      const redirectUrl = new URL(location, url.origin);
-      origin = await fetch(redirectUrl.toString(), {
-        headers: { "Accept": "text/html" },
-      });
-    }
+    return origin;
   }
 
   // If still not found, try appending .html

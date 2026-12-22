@@ -20,9 +20,13 @@ test("www.mos2es.com redirects to the apex, keeping path and query", () => {
   assert.equal(canonicalRedirect("https://www.mos2es.com./papers"), "https://mos2es.com/papers");
 });
 
+test("the production pages.dev host redirects to the apex", () => {
+  assert.equal(canonicalRedirect("https://mos2es.pages.dev/about?x=1"), "https://mos2es.com/about?x=1");
+});
+
 test("the apex and other hosts are left alone", () => {
   assert.equal(canonicalRedirect("https://mos2es.com/about"), null);
-  assert.equal(canonicalRedirect("https://mos2es.pages.dev/"), null);
+  assert.equal(canonicalRedirect("https://d3b4511e.mos2es.pages.dev/"), null);
   assert.equal(canonicalRedirect("http://localhost:8788/"), null);
 });
 

@@ -158,3 +158,32 @@ test("served pages never link to a URL that _redirects sends elsewhere", async (
     }
   }
 });
+
+test("retired exact paths also redirect with a trailing slash", async () => {
+  const rules = (await read("_redirects")).split("\n").filter((l) => l.startsWith("/")).map((l) => l.split(/\s+/));
+  const sources = new Map(rules.map(([from, to]) => [from, to]));
+  for (const [from, to] of sources) {
+    if (/[*:]|\.html$|\/$/.test(from) || from === "/scs-engine" || sources.has(`${from}/*`)) continue;
+    assert.equal(sources.get(`${from}/`), to, `${from}/ should redirect like ${from}`);
+  }
+});
+
+test("/3d pages link to clean URLs and carry share metadata and one h1", async () => {
+  for (const f of ["index", "lab", "sequence", "world"]) {
+    const page = await read(`3d/${f}.html`);
+    assert.doesNotMatch(page, /href="\.\/(index|lab|sequence|world)\.html"/, f);
+    assert.match(page, /property="og:image"/, f);
+    assert.equal((page.match(/<h1\b/g) ?? []).length, 1, f);
+    JSON.parse(page.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]);
+  }
+});
+
+test("markdown requests to a retired URL get the redirect, not a 200", async () => {
+  const { onRequest } = await import("../functions/[[path]].js");
+  const res = await onRequest({
+    request: new Request("https://mos2es.com/architecture", { headers: { accept: "text/markdown" } }),
+    next: async () => new Response(null, { status: 301, headers: { location: "/products" } }),
+  });
+  assert.equal(res.status, 301);
+  assert.equal(res.headers.get("location"), "/products");
+});
